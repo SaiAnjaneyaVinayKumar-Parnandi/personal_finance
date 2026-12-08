@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to the Personal Finance Management System (PFMS) are recorded here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+- Project setup: Python `.gitignore` with PFMS rules (`.env`, `backup/`, `data/`, `*.dump`).
+- `requirements.txt` with pinned package versions.
+- `.env.example` configuration template (no real values).
+- MIT License and README.
