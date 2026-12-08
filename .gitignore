@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PFMS: keep real data and secrets out of Git
+.env
+backup/
+data/
+*.dump
