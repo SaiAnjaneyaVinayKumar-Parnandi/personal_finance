@@ -10,3 +10,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `requirements.txt` with pinned package versions.
 - `.env.example` configuration template (no real values).
 - MIT License and README.
+- README with project overview, build cycle, tech stack, structure and the 18-table data model.
