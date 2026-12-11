@@ -18,3 +18,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `backend/app/database/session.py`: engine (psycopg 3, runtime role `pf_user`) and per-request session.
 - `pyproject.toml`: Ruff settings (`backend` as first-party source, import sorting).
 - Alembic set up: migrations run as the owner role (`pf_admin`) with the URL built from `.env`; an `include_name` filter limits autogenerate to the application schema and skips `alembic_version`.
+- Account rules (`documentation/rules/01_account_rules.md`, ACC-R1 to ACC-R14).
+- `AccountType` enum and the `Account` model, with two CHECK constraints and a partial unique index.
+- Migration `53422a095225`: account table and `account_type_enum` (downgrade also drops the type).
+- Reference SQL: `database/tables/00_enums.sql`, `database/tables/01_account.sql`.
+- Ruff: `alembic` marked as third-party for import sorting.

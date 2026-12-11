@@ -1,18 +1,20 @@
 from logging.config import fileConfig
 
+from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 # Builds the connection address from separate parts, so special characters
 # in the password are handled safely.
 from sqlalchemy.engine import URL
 
-from alembic import context
-
 # Settings, so the connection details are read from .env and never typed in by hand.
 from app.core.config import get_settings
 
 # Parent class of every table; it puts the table in the application schema.
 from app.database.base import Base
+
+# Every model must be imported here, so autogenerate can see its table.
+from app.models.account.account import Account  # noqa: F401
 
 # Get the settings once, so the connection details come from .env.
 SETTINGS = get_settings()
