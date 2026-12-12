@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Create Account </title>
+    </head>
+    <body>
+        <h1> Create Account </h1>
+        <form method="post" action="/accounts/new">
+            <p>Account Name: <input type="text" name="account_name"> </p>
+            <p> Account Type
+                <select name = "account_type">
+                    <option value="Savings">Savings</option>
+                    <option value="Physical Cash">Physical Cash</option>
+                </select> 
+            </p>
+            <p><input type="checkbox" name = "is_primary"> Primary </p>
+            <p><input type="checkbox" name = "is_salary_account"> Salary </p>
+            <button type="submit"> Create </button>
+        </form>
+        <% if (error) { %>
+            <p><%= error %></p>
+        <% } %>
+        <ul>
+            <li> 
+                <a href="/accounts"> Accounts </a>
+            </li>
+        </ul>
+    </body>
+</html>

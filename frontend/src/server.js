@@ -26,6 +26,9 @@ const port = process.env.PORT
 // Templates are EJS files, read from the views folder (Express's default).
 app.set("view engine", "ejs")
 
+// Read submitted form data into req.body (for the POST forms).
+app.use(ex.urlencoded({ extended: false }));
+
 // Home page: renders views/home.ejs with links to the reference pages.
 app.get('/', (req, res) => {
   res.render("home");

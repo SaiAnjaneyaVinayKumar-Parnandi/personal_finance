@@ -45,3 +45,22 @@ export async function getAccountById(accountID){
     // Hand the account back to the caller.
     return account;
 }
+
+// Create an account in the backend (POST /accounts/); FastAPI checks the ACC rules.
+export async function createAccount(accountData){
+    // Send the new account to the backend as JSON.
+    const response = await fetch(`${API_BASE_URL}/accounts/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json"},
+        body: JSON.stringify(accountData)
+    });
+    // Turn the JSON body into the new account (or FastAPI's error).
+    const created = await response.json();
+    // An error status (409 or 422) means a rule was broken;
+    // pass FastAPI's message (it starts with the rule id) to the caller.
+    if(!response.ok){
+        throw new Error(created.detail)
+    }
+    // Hand the new account (with its account_id) back to the caller.
+    return created;
+}

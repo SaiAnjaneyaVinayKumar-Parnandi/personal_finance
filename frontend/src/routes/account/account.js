@@ -17,7 +17,7 @@
 import ex from "express";
 
 // Calls to the FastAPI account endpoints.
-import {getAllAccounts, getAccountById} from "../../services/account/account.js"
+import {getAllAccounts, getAccountById, createAccount} from "../../services/account/account.js"
 
 // Router for the Accounts pages; server.js plugs it in at /accounts.
 const router = ex.Router();
@@ -54,6 +54,33 @@ router.get('/view', async(req, res) => {
   }
   // Show the page with whatever we have: the account, the error, or neither.
   res.render("accounts_view",{account: account,error:error})
+})
+
+// Create account: shows the empty form.
+router.get("/new",(req,res) => {
+  res.render("accounts_new",{error:null})
+})
+
+// Create account: receives the submitted form and asks the backend to create it.
+router.post("/new",async(req,res)=>{
+  // The form values in the shape the backend expects; a ticked box sends "on".
+  const accountData = {
+    account_name: req.body.account_name,
+    account_type: req.body.account_type,
+    is_primary: req.body.is_primary === "on",
+    is_salary_account: req.body.is_salary_account === "on",
+  };
+  try {
+    // Ask the backend to create the account; it checks the ACC rules.
+    const created = await createAccount(accountData)
+
+    // Success: go to the new account's View page (Post/Redirect/Get).
+    res.redirect(`/accounts/view?id=${created.account_id}`);
+  }
+  catch (err){
+    // A rule was broken: show the form again with FastAPI's message.
+    res.render("accounts_new", { error: err.message });
+  }
 })
 
 // Share the router so server.js can plug it in.
