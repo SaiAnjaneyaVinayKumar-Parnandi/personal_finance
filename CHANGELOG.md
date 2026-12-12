@@ -29,3 +29,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Account service (ACC-R1 to ACC-R16), with duplicate-name protection on commit (IntegrityError becomes a 409).
 - Account router with a shared `SessionDep`, and `main.py` with CORS.
 - Settings: application name, version and CORS origins now read from `.env`.
+- Manual account test sheet (`documentation/testcases/Account_Test_Cases.xlsx`): ACC-TC-001 to ACC-TC-040, all pass (ACC-TC-038 covered in Pytest).
+- Pytest setup: `conftest.py` with the test database (`personal_finance_test`, built by Alembic), each test isolated in a rolled-back transaction (savepoints, so no DELETE is needed), and smoke tests for the isolation.
+- Account Pytest suite: 41 tests named after their ACC-TC ids, including ACC-R14 (reachable on an empty database) and a check that the database itself refuses an inactive holder.
+- Frontend (`frontend/`, Node.js + Express + EJS): its own `.env`, a home page, and the Accounts pages: menu, view all, view one, create, and update (activate, deactivate, salary status, type). Routes and the FastAPI service calls are split into `routes/` and `services/`, like the backend.
+- Real account data: the 5 accounts from the old system loaded into `personal_finance`, keeping their original ids.
+- Migration `264b2d023b91`: triggers block DELETE and TRUNCATE on `finance.account` for every role, including the owner (ACC-TC-039 and ACC-TC-040 pass).
+- Reference SQL: `database/triggers/01_account.sql` (generated from the migration) and `database/grants/01_account.sql` (from the live database).
+
+### Changed
+- Test client dependency switched from `httpx` to `httpx2` (Starlette deprecated `httpx` for TestClient); unused `httpcore` removed.
