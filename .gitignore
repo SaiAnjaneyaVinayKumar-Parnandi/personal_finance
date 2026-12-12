@@ -227,3 +227,6 @@ __marimo__/
 backup/
 data/
 *.dump
+
+# Node.js (frontend)
+node_modules/
