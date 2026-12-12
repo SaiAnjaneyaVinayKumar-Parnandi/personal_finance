@@ -1,7 +1,7 @@
 from logging.config import fileConfig
 
 from alembic import context
-from sqlalchemy import engine_from_config, pool
+from sqlalchemy import engine_from_config, pool, text
 
 # Builds the connection address from separate parts, so special characters
 # in the password are handled safely.
@@ -15,6 +15,7 @@ from app.database.base import Base
 
 # Every model must be imported here, so autogenerate can see its table.
 from app.models.account.account import Account  # noqa: F401
+from app.models.category.category import Category  # noqa: F401
 
 # Get the settings once, so the connection details come from .env.
 SETTINGS = get_settings()
@@ -113,6 +114,14 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
+        # pf_admin's search_path starts with the finance schema, which makes
+        # finance the default schema. Alembic then reports finance tables with
+        # no schema name, include_name skips them, and autogenerate thinks the
+        # tables are missing. Make public the default for this connection only,
+        # so finance is reported by name and matches the models.
+        connection.execute(text("SET search_path TO public"))
+        connection.commit()
+        connection.dialect.default_schema_name = "public"
         context.configure(
             connection=connection,
             target_metadata=target_metadata,
