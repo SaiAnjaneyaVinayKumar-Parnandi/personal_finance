@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Accounts </title>
+    </head>
+    <body>
+        <h1> Accounts </h1>
+        <p> Total accounts: <%= accounts.length %></p>
+        <table border="1">
+            <tr>
+                <th>Account ID</th>
+                <th>Account Name</th>
+                <th>Account Type</th>
+                <th>Account Primary</th>
+                <th>Account Salary</th>
+                <th>Account Active</th>
+            </tr>
+            <% accounts.forEach(account => {%>
+                <tr>
+                    <td><%= account.account_id %></td>
+                    <td><%= account.account_name %></td>
+                    <td><%= account.account_type %></td>
+                    <td><%= account.is_primary %></td>
+                    <td><%= account.is_salary_account %></td>
+                    <td><%= account.is_active %></td>
+                </tr>
+            <%}) %>
+        </table>
+        <ul>
+            <li> 
+                <a href="/accounts"> Accounts </a>
+            </li>
+        </ul>
+    </body>
+</html>
