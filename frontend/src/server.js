@@ -28,6 +28,11 @@ app.get('/', (req, res) => {
   res.render("home");
 })
 
+// Accounts page: renders views/accounts.ejs.
+app.get('/accounts', (req, res) => {
+  res.render("accounts");
+})
+
 // Start the server and print the port, so the terminal shows where to open it.
 app.listen(port, () => {
   console.log(`PFMS frontend running on port ${port}`)
