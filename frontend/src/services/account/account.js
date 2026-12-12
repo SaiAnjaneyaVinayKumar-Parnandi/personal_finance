@@ -27,3 +27,21 @@ export async function getAllAccounts() {
     // Hand the list back to the caller.
     return accounts;
 }
+
+// Return one account by id from the backend (GET /accounts/{id}).
+export async function getAccountById(accountID){
+    // Ask the backend for the account with this id.
+    const response = await fetch(`${API_BASE_URL}/accounts/${accountID}`);
+
+    // Turn the JSON body into one account object.
+    const account = await response.json();
+
+    // A 404 (or any error status) means there is no account to return;
+    // pass FastAPI's message to the caller instead.
+    if (!response.ok){
+        throw new Error(account.detail)
+    }
+
+    // Hand the account back to the caller.
+    return account;
+}
