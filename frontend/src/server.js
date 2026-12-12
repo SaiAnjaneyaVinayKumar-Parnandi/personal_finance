@@ -20,9 +20,12 @@ const app = ex()
 // Port to listen on, read from .env (PORT), never written in the code.
 const port = process.env.PORT
 
-// Home route: a simple check that the frontend server is running.
+// Templates are EJS files, read from the views folder (Express's default).
+app.set("view engine", "ejs")
+
+// Home page: renders views/home.ejs with links to the reference pages.
 app.get('/', (req, res) => {
-  res.send('PFMS frontend is running');
+  res.render("home");
 })
 
 // Start the server and print the port, so the terminal shows where to open it.
