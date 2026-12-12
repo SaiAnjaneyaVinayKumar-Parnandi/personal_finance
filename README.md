@@ -151,6 +151,7 @@ Status values: Not started, Rules defined, In progress, Done.
 - Tests use a separate database, so real data is never touched.
 - No table allows rows to be deleted; master rows are deactivated instead.
 - Features are finished completely, backend to frontend, before moving on.
+- Each rule raises a typed exception (not found, conflict or validation) whose message names the rule id, and is covered by at least one test.
 
 ---
 

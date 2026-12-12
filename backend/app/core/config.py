@@ -29,13 +29,20 @@ ENV_FILE = Path(__file__).resolve().parents[3] / ".env"
 
 
 class Settings(BaseSettings):
-    """Database settings, loaded from the .env file."""
+    """Application and database settings, loaded from the .env file."""
 
-    # Keys in .env that are not declared here (logging, CORS, ...) are ignored.
+    # Keys in .env that are not declared here (logging, defaults, ...) are ignored.
     model_config = SettingsConfigDict(
         env_file=ENV_FILE, env_file_encoding="utf-8", extra="ignore"
     )
 
+    # Application details and the frontend address allowed by CORS.
+    app_name: str
+    app_version: str
+    cors_origins: str
+
+    # PostgreSQL connection: where the server is, the two databases, and the
+    # schema that holds the tables.
     db_host: str
     db_port: int = Field(ge=1, le=65535)
     db_name: str

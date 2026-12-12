@@ -23,3 +23,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Migration `53422a095225`: account table and `account_type_enum` (downgrade also drops the type).
 - Reference SQL: `database/tables/00_enums.sql`, `database/tables/01_account.sql`.
 - Ruff: `alembic` marked as third-party for import sorting.
+- Account rules ACC-R15 (no double activate/deactivate) and ACC-R16 (only the holder gives up the status; the holder cannot receive it again).
+- Account schemas with a reusable `CleanAccountType` (Annotated + BeforeValidator).
+- Account exceptions by error type; every message starts with its rule id.
+- Account service (ACC-R1 to ACC-R16), with duplicate-name protection on commit (IntegrityError becomes a 409).
+- Account router with a shared `SessionDep`, and `main.py` with CORS.
+- Settings: application name, version and CORS origins now read from `.env`.

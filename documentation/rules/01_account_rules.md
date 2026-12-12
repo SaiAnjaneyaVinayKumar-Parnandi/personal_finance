@@ -20,6 +20,8 @@ Error types: Validation = the input is wrong on its own (422). Conflict = the re
 | ACC-R12 | During initial setup the Primary and Salary requirement may stay unmet while accounts are created. | Service | n/a |
 | ACC-R13 | Setup is complete only when exactly one Active account holds Primary and Salary. This is read from the data; there is no stored flag. | Service | Conflict |
 | ACC-R14 | At least one account must stay Active after setup. | Service | Conflict |
+| ACC-R15 | An inactive account cannot be deactivated again, and an active account cannot be activated again. | Service | Conflict |
+| ACC-R16 | Only the account that holds the Primary and Salary status can give it up. | Service | Conflict |
 
 ## Notes
 - Two ways to change the holder: deactivating the holder moves the status and makes it inactive; `/salary/deactivate` moves only the flags and the old holder stays Active.
