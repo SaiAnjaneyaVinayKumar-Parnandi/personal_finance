@@ -64,3 +64,24 @@ export async function createAccount(accountData){
     // Hand the new account (with its account_id) back to the caller.
     return created;
 }
+
+// Update an account in the backend (PATCH /accounts/<action>); FastAPI checks the ACC rules.
+// action is the endpoint after /accounts/, e.g. "activate" or "salary/deactivate".
+export async function updateAccount(action,accountData){
+    // Send the changes to the backend as JSON.
+    const response = await fetch(`${API_BASE_URL}/accounts/${action}`, {
+         method: "PATCH",
+        headers: { "Content-Type": "application/json"},
+        body: JSON.stringify(accountData)
+    });
+    
+    // Turn the JSON body into the updated account (or FastAPI's error).
+    const updated = await response.json()
+    // An error status (404, 409 or 422) means a rule was broken;
+    // pass FastAPI's message (it starts with the rule id) to the caller.
+    if(!response.ok){
+        throw new Error(updated.detail)
+    }
+    // Hand the updated account back to the caller.
+    return updated
+}

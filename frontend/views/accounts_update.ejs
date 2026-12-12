@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Update Account </title>
+    </head>
+    <body>
+        <h1> Update Account </h1>
+        <% if (error) { %>
+            <p><%= error %></p>
+        <% } %>
+        <h2>Status</h2>
+        <form method="post" action="/accounts/update">
+            <p>Account ID: <input type="number" name="account_id"></p>
+            <p>Replacement ID (only for the Primary + Salary account): <input type="number" name="replacement_account_id"></p>
+            <button type="submit" name="action" value="activate">Activate</button>
+            <button type="submit" name="action" value="deactivate">Deactivate</button>
+        </form>
+        <h2>Salary Status</h2>
+        <form method="post" action="/accounts/update">
+            <p>Account ID: <input type="number" name="account_id"></p>
+            <p>Replacement ID (only when moving the status): <input type="number" name="replacement_account_id"></p>
+            <button type="submit" name="action" value="salary/activate">Give Status</button>
+            <button type="submit" name="action" value="salary/deactivate">Move Status</button>
+        </form>
+        <h2>Account Type</h2>
+        <form method="post" action="/accounts/update">
+            <p>Account ID: <input type="number" name="account_id"></p>
+            <p> Account Type
+                <select name = "account_type">
+                    <option value="Savings">Savings</option>
+                    <option value="Physical Cash">Physical Cash</option>
+                </select> 
+            </p>
+            <button type="submit" name="action" value="type">Change Type</button>
+        </form>
+        <ul>
+            <li>
+                <a href="/accounts"> Accounts </a>
+            </li>
+        </ul>
+    </body>
+</html>

@@ -3,9 +3,9 @@
  * Account page routes
  *
  * Purpose:
- *     Handles the Accounts pages: list all accounts, show one account, and
- *     (later) the add, activate, deactivate, salary and type actions.
- *
+ *     Handles the Accounts pages: the menu, list all accounts, view one
+ *     account, create an account, and update one (activate, deactivate,
+ *     salary status and type).
  * Notes:
  *     This router is mounted in server.js at /accounts, so the paths here are
  *     relative to that prefix: "/" means /accounts and "/view" means /accounts/view.
@@ -17,7 +17,7 @@
 import ex from "express";
 
 // Calls to the FastAPI account endpoints.
-import {getAllAccounts, getAccountById, createAccount} from "../../services/account/account.js"
+import {getAllAccounts, getAccountById, createAccount, updateAccount} from "../../services/account/account.js"
 
 // Router for the Accounts pages; server.js plugs it in at /accounts.
 const router = ex.Router();
@@ -80,6 +80,40 @@ router.post("/new",async(req,res)=>{
   catch (err){
     // A rule was broken: show the form again with FastAPI's message.
     res.render("accounts_new", { error: err.message });
+  }
+})
+
+// Update account: shows the status, salary and type forms.
+router.get("/update",(req,res) =>{
+  res.render("accounts_update",{error: null})
+})
+
+// Update account: receives any of the three forms and calls the matching endpoint.
+router.post("/update", async (req, res) => {
+  // Which button was clicked: "activate", "deactivate", "salary/activate", "salary/deactivate" or "type".
+  const action = req.body.action
+
+  // Every form sends the account id; form values arrive as text, so turn it into a number.
+  const accountData = {account_id: Number(req.body.account_id)}
+
+  // Only send a replacement id when one was typed (needed when moving the status).
+  if (req.body.replacement_account_id) {
+    accountData.replacement_account_id = Number(req.body.replacement_account_id);
+  }
+  // Only the Type form sends a type.
+  if (req.body.account_type) {
+    accountData.account_type = req.body.account_type;
+  }
+  try {
+    // Call the endpoint for the clicked button; FastAPI checks the ACC rules.
+    const updated = await updateAccount(action,accountData)
+
+    // Success: show the account that was acted on (Post/Redirect/Get).
+    res.redirect(`/accounts/view?id=${updated.account_id}`);
+  }
+  catch(err){
+    // A rule was broken: show the Update page again with FastAPI's message.
+    res.render("accounts_update",{error:err.message})
   }
 })
 
