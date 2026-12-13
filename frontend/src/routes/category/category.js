@@ -36,5 +36,27 @@ router.get('/list', async(req, res) => {
   res.render("categories_list",{categories: categories});
 })
 
+// View one category: shows the id form, and the category when an id is given.
+router.get('/view', async(req, res) => {
+  // The id typed in the form (from ?id=... in the URL), or undefined on first visit.
+  const categoryID = req.query.id;
+  // Nothing to show yet; filled in below if an id was given.
+  let category = null;
+  let error = null;
+  // Only look up a category when the form sent an id.
+  if(categoryID){
+    try{
+      // Ask the backend for this category.
+      category = await getCategoryById(categoryID);
+    }
+    catch(err){
+      // Not found (or another backend error): keep FastAPI's message to show on the page.
+      error = err.message
+    }
+  }
+  // Show the page with whatever we have: the category, the error, or neither.
+  res.render("categories_view",{category: category,error:error})
+})
+
 // Share the router so server.js can plug it in.
 export default router

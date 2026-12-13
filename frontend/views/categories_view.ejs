@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - View Category </title>
+    </head>
+    <body>
+        <h1> View Category </h1>
+        <form method="get" action="/categories/view">
+            Category ID: <input type="number" name="id">
+            <button type="submit">View</button>
+        </form>
+        <% if (error) {%>
+            <p><%= error %></p>
+        <% } %>
+        <% if (category) {%>
+            <table border="1">
+                <tr>
+                    <th>Category ID</th>
+                    <th>Category Name</th>
+                    <th>Category Active</th>
+                </tr>
+                <tr>
+                    <td><%= category.category_id %></td>
+                    <td><%= category.category_name %></td>
+                    <td><%= category.is_active %></td>
+                </tr>
+            </table>
+        <% } %>
+        <ul>
+            <li> 
+                <a href="/categories"> Categories </a>
+            </li>
+        </ul>
+    </body>
+</html>
