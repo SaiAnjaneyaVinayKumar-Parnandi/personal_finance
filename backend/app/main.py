@@ -3,27 +3,30 @@ Personal Finance Management System (PFMS)
 Application entry point
 
 Purpose:
-    Creates the FastAPI application, allows the React frontend to call it
+    Creates the FastAPI application, allows browser-based clients to call it
     (CORS), and registers the routers. Each router turns the exceptions of
     its own feature into HTTP answers.
 
 Notes:
     Run it from the backend folder with: python -m uvicorn app.main:app --reload
+    The Node.js frontend calls this API from its server, not from the browser,
+    so it does not depend on the CORS setting.
 """
 
 # Third-party imports
 # FastAPI creates the application object that the server runs.
 from fastapi import FastAPI
 
-# Lets the browser call the API from the React frontend's address (CORS).
+# Lets a browser call the API from another address (CORS).
 from fastapi.middleware.cors import CORSMiddleware
 
 # Local imports
 # Settings, so the application details and CORS address come from .env.
 from app.core.config import get_settings
 
-# The account endpoints, registered on the application below.
+# The routers of each module, registered on the application below.
 from app.routers.account.account import router as account_router
+from app.routers.category.category import router as category_router
 
 # Load the settings once.
 SETTINGS = get_settings()
@@ -34,10 +37,11 @@ app = FastAPI(
     version=SETTINGS.app_version,
 )
 
-# Register the account endpoints on the application.
+# Register each module's endpoints on the application.
 app.include_router(account_router)
+app.include_router(category_router)
 
-# Allow the frontend to call the backend.
+# Allow browser-based clients to call the backend.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=SETTINGS.cors_origins.split(","),
