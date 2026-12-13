@@ -16,6 +16,7 @@ from app.database.base import Base
 # Every model must be imported here, so autogenerate can see its table.
 from app.models.account.account import Account  # noqa: F401
 from app.models.category.category import Category  # noqa: F401
+from app.models.sub_category.sub_category import SubCategory  # noqa: F401
 
 # Get the settings once, so the connection details come from .env.
 SETTINGS = get_settings()
