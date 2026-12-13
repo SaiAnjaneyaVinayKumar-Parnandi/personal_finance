@@ -58,5 +58,29 @@ router.get('/view', async(req, res) => {
   res.render("categories_view",{category: category,error:error})
 })
 
+// Create category: shows the empty form.
+router.get("/new",(req,res) => {
+  res.render("categories_new",{error:null})
+})
+
+// Create category: receives the submitted form and asks the backend to create it.
+router.post("/new",async(req,res)=>{
+  // The form value in the shape the backend expects.
+  const categoryData = {
+    category_name: req.body.category_name,
+   };
+  try {
+    // Ask the backend to create the category; it checks the CAT rules.
+    const created = await createCategory(categoryData)
+
+    // Success: go to the new category's View page (Post/Redirect/Get).
+    res.redirect(`/categories/view?id=${created.category_id}`);
+  }
+  catch (err){
+    // A rule was broken: show the form again with FastAPI's message.
+    res.render("categories_new", { error: err.message });
+  }
+})
+
 // Share the router so server.js can plug it in.
 export default router

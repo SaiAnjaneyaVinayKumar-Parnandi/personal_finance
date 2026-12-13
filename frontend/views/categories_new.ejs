@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Create Category </title>
+    </head>
+    <body>
+        <h1> Create Category </h1>
+        <% if (error) { %>
+            <p><%= error %></p>
+        <% } %>
+        <form method="post" action="/categories/new">
+            <p>Category Name: <input type="text" name="category_name"> </p>
+            <button type="submit"> Create </button>
+        </form>
+        <ul>
+            <li> 
+                <a href="/categories"> Categories </a>
+            </li>
+        </ul>
+    </body>
+</html>
