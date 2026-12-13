@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Update Category </title>
+    </head>
+    <body>
+        <h1> Update Category </h1>
+        <% if (error) { %>
+            <p><%= error %></p>
+        <% } %>
+        <h2>Status</h2>
+        <form method="post" action="/categories/update">
+            <p>Category ID: <input type="number" name="category_id"></p>
+            <button type="submit" name="action" value="activate">Activate</button>
+            <button type="submit" name="action" value="deactivate">Deactivate</button>
+        </form>
+        <h2>Rename Category</h2>
+        <form method="post" action="/categories/update">
+            <p>Category ID: <input type="number" name="category_id"></p>
+            <p>New Name: <input type="text" name="new_category_name"></p>
+            <button type="submit" name="action" value="rename">Rename</button>
+        </form>
+        <ul>
+            <li>
+                <a href="/categories"> Categories </a>
+            </li>
+        </ul>
+    </body>
+</html>

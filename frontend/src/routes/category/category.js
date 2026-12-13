@@ -82,5 +82,36 @@ router.post("/new",async(req,res)=>{
   }
 })
 
+// Update category: shows the status and rename forms.
+router.get("/update",(req,res) =>{
+  res.render("categories_update",{error: null})
+})
+
+// Update category: receives any of the two forms and calls the matching endpoint.
+router.post("/update", async (req, res) => {
+  // Which button was clicked: "activate", "deactivate" or "rename".
+  const action = req.body.action
+
+  // Every form sends the category id; form values arrive as text, so turn it into a number.
+  const categoryData = {category_id: Number(req.body.category_id)}
+ 
+  // Only the Rename form sends a new name.
+  if (req.body.new_category_name) {
+    categoryData.new_category_name = req.body.new_category_name;
+  }
+  
+  try {
+    // Call the endpoint for the clicked button; FastAPI checks the CAT rules.
+    const updated = await updateCategory(action,categoryData)
+
+    // Success: show the category that was acted on (Post/Redirect/Get).
+    res.redirect(`/categories/view?id=${updated.category_id}`);
+  }
+  catch(err){
+    // A rule was broken: show the Update page again with FastAPI's message.
+    res.render("categories_update",{error:err.message})
+  }
+})
+
 // Share the router so server.js can plug it in.
 export default router
