@@ -13,21 +13,13 @@ Notes:
     becomes 409, and bad input becomes 422.
 """
 
-# Standard library imports
-# Attaches extra information (here, how to get a session) to a type.
-from typing import Annotated
-
 # Third-party imports
-# APIRouter groups the endpoints; Depends hands each one a session;
-# HTTPException is the HTTP error each failure becomes.
-from fastapi import APIRouter, Depends, HTTPException
-
-# The type of a database session, which each endpoint receives from get_db.
-from sqlalchemy.orm import Session
+# APIRouter groups the endpoints; HTTPException is the HTTP error each failure becomes.
+from fastapi import APIRouter, HTTPException
 
 # Local imports
-# Gives each endpoint its own database session and closes it afterwards.
-from app.database.session import get_db
+# A database session for each endpoint, shared by every router.
+from app.database.session import SessionDep
 
 # The typed exceptions the service raises; each one becomes an HTTP error below.
 from app.exceptions.account.account import (
@@ -63,10 +55,6 @@ from app.services.account.account import (
 
 # Every endpoint below is registered on this router, under the /accounts address.
 router = APIRouter(prefix="/accounts", tags=["Accounts"])
-
-# A database session for one request: the type is Session, and FastAPI gets
-# it from get_db. Declared once so every endpoint can reuse it.
-SessionDep = Annotated[Session, Depends(get_db)]
 
 
 def to_http_error(error: AccountException) -> HTTPException:

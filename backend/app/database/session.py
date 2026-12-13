@@ -15,7 +15,13 @@ Security:
 # Standard library imports
 from collections.abc import Iterator
 
+# Attaches extra information (here, how to get a session) to a type.
+from typing import Annotated
+
 # Third-party imports
+# Depends tells FastAPI to call get_db and pass the session to the endpoint.
+from fastapi import Depends
+
 # Creates the connection to PostgreSQL.
 from sqlalchemy import create_engine
 
@@ -62,3 +68,8 @@ def get_db() -> Iterator[Session]:
         yield db
     finally:
         db.close()
+
+
+# A database session for one request: the type is Session, and FastAPI gets
+# it from get_db. Declared once here so every router can reuse it.
+SessionDep = Annotated[Session, Depends(get_db)]
