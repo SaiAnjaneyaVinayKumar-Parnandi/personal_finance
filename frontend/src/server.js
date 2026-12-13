@@ -14,8 +14,9 @@
 // Express: the web framework that receives requests and sends responses.
 import ex from "express";
 
-// Page routes for the Accounts module (mounted at /accounts below).
+// Page routes for each module (mounted below).
 import accountRouter from "./routes/account/account.js"
+import categoryRouter from "./routes/category/category.js"
 
 // Create the application; routes are attached to it below.
 const app = ex()
@@ -36,6 +37,9 @@ app.get('/', (req, res) => {
 
 // Accounts pages: every route in accountRouter starts with /accounts.
 app.use("/accounts", accountRouter)
+
+// Categories pages: every route in categoryRouter starts with /categories.
+app.use("/categories",categoryRouter)
 
 // Start the server and print the port, so the terminal shows where to open it.
 app.listen(port, () => {
