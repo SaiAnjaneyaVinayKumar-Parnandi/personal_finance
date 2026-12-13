@@ -36,6 +36,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Real account data: the 5 accounts from the old system loaded into `personal_finance`, keeping their original ids.
 - Migration `264b2d023b91`: triggers block DELETE and TRUNCATE on `finance.account` for every role, including the owner (ACC-TC-039 and ACC-TC-040 pass).
 - Reference SQL: `database/triggers/01_account.sql` (generated from the migration) and `database/grants/01_account.sql` (from the live database).
+- Common rules (`documentation/rules/00_common_rules.md`): COM-R1 name cleaning, COM-R2 no delete or truncate, COM-R3 rule id in every message.
+- Shared name helper `backend/app/helpers/names.py` (`clean_name`): trim, single spaces, InitCap (also after `-` and `/`), known abbreviations in capitals (EMI, LIC, SIP, HDFC, SBI, IPPB); 17 unit tests.
+- Category rules (`documentation/rules/02_category_rules.md`, CAT-R1 to CAT-R7).
+- Category module (backend): model, migration `c6ad8148ec9d`, schemas, exceptions, service with shared name validation, and router (list, view, create, activate, deactivate, rename).
+- Category tests: manual sheet (`Category_Test_Cases.xlsx`, CAT-TC-001 to CAT-TC-030, all pass) and a Pytest suite (31 tests).
+- Categories frontend (Node.js + Express + EJS): menu, view all, view one, create, and update (activate, deactivate, rename).
+- Real category data: the 37 categories from the old system loaded in InitCap, keeping their original ids.
+- Migration `b03eb8e4d16f`: triggers block DELETE and TRUNCATE on `finance.category` (reusing the shared trigger function).
+- Reference SQL: `database/tables/02_category.sql`, `database/triggers/02_category.sql`, `database/grants/02_category.sql`.
+- Project reference sheet (`documentation/requirement_documents/PFMS_Project_Reference.xlsx`): all 18 tables in V1, Node.js frontend.
 
 ### Changed
 - Test client dependency switched from `httpx` to `httpx2` (Starlette deprecated `httpx` for TestClient); unused `httpcore` removed.
+- `SessionDep` moved from the Account router to `backend/app/database/session.py`, so every router shares it.
+- Alembic `env.py`: migrations use `public` as the default schema, so tables in `finance` are detected by name (autogenerate had reported existing tables as missing).
