@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Sub-Categories </title>
+    </head>
+    <body>
+        <h1> Sub-Categories </h1>
+        <p> Total sub-categories: <%= sub_categories.length %></p>
+        <table border = "1">
+            <tr>
+                <th> Sub Category ID </th>
+                <th> Sub Category Name </th>
+                <th> Category Name </th>
+                <th> Sub Category Active </th>
+            </tr>
+            <% sub_categories.forEach(sub_category => {%>
+                <tr>
+                    <td><%= sub_category.sub_category_id %></td>
+                    <td><%= sub_category.sub_category_name %></td>
+                    <td><%= category_names.get(sub_category.category_id)%></td>
+                    <td><%= sub_category.is_active %></td>
+                </tr>
+            <% }) %>
+        </table>
+        <ul>
+            <li>
+                <a href="/sub-categories"> Sub-Categories </a>
+            </li>
+        </ul>
+    </body>
+</html>
