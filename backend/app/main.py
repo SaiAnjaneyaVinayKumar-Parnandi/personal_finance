@@ -27,6 +27,7 @@ from app.core.config import get_settings
 # The routers of each module, registered on the application below.
 from app.routers.account.account import router as account_router
 from app.routers.category.category import router as category_router
+from app.routers.sub_category.sub_category import router as sub_category_router
 
 # Load the settings once.
 SETTINGS = get_settings()
@@ -40,6 +41,7 @@ app = FastAPI(
 # Register each module's endpoints on the application.
 app.include_router(account_router)
 app.include_router(category_router)
+app.include_router(sub_category_router)
 
 # Allow browser-based clients to call the backend.
 app.add_middleware(
