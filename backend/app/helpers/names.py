@@ -20,7 +20,22 @@ import re
 
 # Words always stored in capitals, whatever the user types (rule COM-R1).
 # Add a new abbreviation here when real data needs it, e.g. "LIC" or "SIP".
-ABBREVIATIONS = {"EMI", "LIC", "SIP", "HDFC", "SBI", "IPPB"}
+ABBREVIATIONS = {
+    "EMI",
+    "LIC",
+    "SIP",
+    "HDFC",
+    "SBI",
+    "IPPB",
+    "DTH",
+    "SMS",
+    "IT",
+    "FD",
+    "MF",
+    "RD",
+    "OTT",
+    "ATM",
+}
 
 
 def _upper_if_abbreviation(match: re.Match) -> str:

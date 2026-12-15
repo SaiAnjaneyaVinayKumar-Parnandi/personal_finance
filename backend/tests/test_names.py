@@ -34,6 +34,14 @@ from app.helpers.names import ABBREVIATIONS, clean_name
         # A word that only contains an abbreviation is not changed.
         ("emily", "Emily"),
         ("lice", "Lice"),
+        ("DTH", "DTH"),
+        ("IT REFUND", "IT Refund"),
+        ("FD INTEREST", "FD Interest"),
+        ("OTT SUBSCRIPTION", "OTT Subscription"),
+        ("ATM WITHDRAWAL", "ATM Withdrawal"),
+        ("SMS CHARGES", "SMS Charges"),
+        ("AUTO/CAB", "Auto/Cab"),
+        ("tea/coffee", "Tea/Coffee"),
     ],
 )
 def test_clean_name(raw, expected):
