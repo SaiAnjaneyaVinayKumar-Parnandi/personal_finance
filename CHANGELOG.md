@@ -46,8 +46,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Migration `b03eb8e4d16f`: triggers block DELETE and TRUNCATE on `finance.category` (reusing the shared trigger function).
 - Reference SQL: `database/tables/02_category.sql`, `database/triggers/02_category.sql`, `database/grants/02_category.sql`.
 - Project reference sheet (`documentation/requirement_documents/PFMS_Project_Reference.xlsx`): all 18 tables in V1, Node.js frontend.
+- Sub-category rules (`documentation/rules/03_sub_category_rules.md`, SUB-R1 to SUB-R9).
+- Sub-category module (backend): model, migration `331decd10a96`, schemas, exceptions, service (activate, deactivate, rename, move) and router. A sub-category can only be created, activated or moved under an active category (SUB-R3).
+- Sub-category tests: manual sheet (`Sub_Category_Test_Cases.xlsx`, SUB-TC-001 to SUB-TC-041, all pass) and a Pytest suite (40 tests).
+- Sub-categories frontend (Node.js + Express + EJS): menu, view all (with category names), view one, create, and update (activate, deactivate, rename, move). Views are grouped in per-module folders.
+- Real sub-category data: 106 sub-categories from the old system loaded in InitCap, numbered 1 to 106, keeping their category links (old ARREARS and BONUS not loaded).
+- Migration `f876fde54cfb`: triggers block DELETE and TRUNCATE on `finance.sub_category` (reusing the shared trigger function; SUB-TC-040 and SUB-TC-041 pass).
+- Reference SQL: `database/tables/03_sub_category.sql`, `database/triggers/03_sub_category.sql`, `database/grants/03_sub_category.sql`.
 
 ### Changed
 - Test client dependency switched from `httpx` to `httpx2` (Starlette deprecated `httpx` for TestClient); unused `httpcore` removed.
 - `SessionDep` moved from the Account router to `backend/app/database/session.py`, so every router shares it.
 - Alembic `env.py`: migrations use `public` as the default schema, so tables in `finance` are detected by name (autogenerate had reported existing tables as missing).
+- Known abbreviations in `clean_name` extended to DTH, SMS, IT, FD, MF, RD, OTT and ATM (whole words only); 8 new unit tests, and the common rules updated.
