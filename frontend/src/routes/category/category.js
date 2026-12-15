@@ -11,6 +11,8 @@
  *     This router is mounted in server.js at /categories, so the paths here
  *     are relative to that prefix: "/" means /categories and "/view" means
  *     /categories/view.
+ *     The pages are in views/category/, so every res.render name starts with
+ *     "category/". Redirects are URLs (not view names), so they do not.
  *     The routes never talk to the database; they call the FastAPI backend
  *     through the category service (services/category/category.js).
  */
@@ -24,16 +26,16 @@ import {getAllCategories, getCategoryById, createCategory, updateCategory} from 
 // Router for the Categories pages; server.js plugs it in at /categories.
 const router = ex.Router();
 
-// Categories menu: renders views/categories.ejs with links to each action.
+// Categories menu: renders views/category/categories.ejs with links to each action.
 router.get('/',(req,res) => {
-  res.render("categories")
+  res.render("category/categories")
 })
 
-// View all categories: fetches every category and renders views/categories_list.ejs.
+// View all categories: fetches every category and renders views/category/categories_list.ejs.
 router.get('/list', async(req, res) => {
   // Get every category from the backend.
   const categories = await getAllCategories();
-  res.render("categories_list",{categories: categories});
+  res.render("category/categories_list",{categories: categories});
 })
 
 // View one category: shows the id form, and the category when an id is given.
@@ -55,12 +57,12 @@ router.get('/view', async(req, res) => {
     }
   }
   // Show the page with whatever we have: the category, the error, or neither.
-  res.render("categories_view",{category: category,error:error})
+  res.render("category/categories_view",{category: category,error:error})
 })
 
 // Create category: shows the empty form.
 router.get("/new",(req,res) => {
-  res.render("categories_new",{error:null})
+  res.render("category/categories_new",{error:null})
 })
 
 // Create category: receives the submitted form and asks the backend to create it.
@@ -78,13 +80,13 @@ router.post("/new",async(req,res)=>{
   }
   catch (err){
     // A rule was broken: show the form again with FastAPI's message.
-    res.render("categories_new", { error: err.message });
+    res.render("category/categories_new", { error: err.message });
   }
 })
 
 // Update category: shows the status and rename forms.
 router.get("/update",(req,res) =>{
-  res.render("categories_update",{error: null})
+  res.render("category/categories_update",{error: null})
 })
 
 // Update category: receives any of the two forms and calls the matching endpoint.
@@ -109,7 +111,7 @@ router.post("/update", async (req, res) => {
   }
   catch(err){
     // A rule was broken: show the Update page again with FastAPI's message.
-    res.render("categories_update",{error:err.message})
+    res.render("category/categories_update",{error:err.message})
   }
 })
 

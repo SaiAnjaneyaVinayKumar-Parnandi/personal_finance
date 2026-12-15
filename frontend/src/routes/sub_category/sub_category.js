@@ -24,17 +24,17 @@ import ex from "express";
 import {getAllSubCategories, getSubCategoryById, createSubCategory, updateSubCategory} from "../../services/sub_category/sub_category.js"
 
 // Category list, used to show the category name instead of its id.
-import {getAllCategories} from "../../services/category/category.js"
+import {getAllCategories, getCategoryById} from "../../services/category/category.js"
 
 // Router for the Sub-categories pages; server.js plugs it in at /sub-categories.
 const router = ex.Router();
 
-// Sub-categories menu: renders views/sub_categories.ejs with links to each action.
+// Sub-categories menu: renders views/sub_category/sub_categories.ejs with links to each action.
 router.get('/',(req,res) => {
-  res.render("sub_categories")
+  res.render("sub_category/sub_categories")
 })
 
-// View all sub-categories: fetches every sub-category and renders views/sub_categories_list.ejs.
+// View all sub-categories: fetches every sub-category and renders views/sub_category/sub_categories_list.ejs.
 router.get('/list', async(req, res) => {
   // Get every sub-category from the backend.
   const sub_categories = await getAllSubCategories();
@@ -43,7 +43,35 @@ router.get('/list', async(req, res) => {
   // Lookup: category id -> category name (the page asks it with .get(id)).
   const category_names = new Map(categories.map(c => [c.category_id, c.category_name]))
   // Send both the sub-categories and the lookup to the page.
-  res.render("sub_categories_list",{sub_categories: sub_categories, category_names: category_names});
+  res.render("sub_category/sub_categories_list",{sub_categories: sub_categories, category_names: category_names});
+})
+
+// View one sub-category: renders views/sub_category/sub_categories_view.ejs with the id form,
+// and the sub-category when an id is given.
+router.get('/view', async(req, res) => {
+  // The id typed in the form (from ?id=... in the URL), or undefined on first visit.
+  const subCategoryID = req.query.id;
+  
+  // Nothing to show yet; filled in below if an id was given.
+  let subCategory = null;
+  let error = null;
+  // Name of the sub-category's category, shown instead of its id.
+  let categoryName = null;
+  // Only look up a sub-category when the form sent an id.
+  if(subCategoryID){
+    try{
+      // Ask the backend for this sub-category.
+      subCategory = await getSubCategoryById(subCategoryID)
+      // Ask the backend for its category and keep only the category name.
+      categoryName = (await getCategoryById(subCategory.category_id)).category_name
+    }
+    catch(err){
+      // Not found (or another backend error): keep FastAPI's message to show on the page.
+      error = err.message
+    }
+   }
+  // Show the page with whatever we have: the sub-category, its category name, the error, or neither.
+  res.render("sub_category/sub_categories_view",{subCategory: subCategory,error:error, categoryName:categoryName})
 })
 
 // Share the router so server.js can plug it in.

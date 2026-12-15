@@ -6,9 +6,12 @@
  *     Handles the Accounts pages: the menu, list all accounts, view one
  *     account, create an account, and update one (activate, deactivate,
  *     salary status and type).
+ *
  * Notes:
  *     This router is mounted in server.js at /accounts, so the paths here are
  *     relative to that prefix: "/" means /accounts and "/view" means /accounts/view.
+ *     The pages are in views/account/, so every res.render name starts with
+ *     "account/". Redirects are URLs (not view names), so they do not.
  *     The routes never talk to the database; they call the FastAPI backend
  *     through the account service (services/account/account.js).
  */
@@ -22,16 +25,16 @@ import {getAllAccounts, getAccountById, createAccount, updateAccount} from "../.
 // Router for the Accounts pages; server.js plugs it in at /accounts.
 const router = ex.Router();
 
-// Accounts menu: renders views/accounts.ejs with links to each action.
+// Accounts menu: renders views/account/accounts.ejs with links to each action.
 router.get('/',(req,res) => {
-  res.render("accounts")
+  res.render("account/accounts")
 })
 
-// View all accounts: fetches every account and renders views/accounts_list.ejs.
+// View all accounts: fetches every account and renders views/account/accounts_list.ejs.
 router.get('/list', async(req, res) => {
   // Get every account from the backend.
   const accounts = await getAllAccounts();
-  res.render("accounts_list",{accounts: accounts});
+  res.render("account/accounts_list",{accounts: accounts});
 })
 
 // View one account: shows the id form, and the account when an id is given.
@@ -53,12 +56,12 @@ router.get('/view', async(req, res) => {
     }
   }
   // Show the page with whatever we have: the account, the error, or neither.
-  res.render("accounts_view",{account: account,error:error})
+  res.render("account/accounts_view",{account: account,error:error})
 })
 
 // Create account: shows the empty form.
 router.get("/new",(req,res) => {
-  res.render("accounts_new",{error:null})
+  res.render("account/accounts_new",{error:null})
 })
 
 // Create account: receives the submitted form and asks the backend to create it.
@@ -79,13 +82,13 @@ router.post("/new",async(req,res)=>{
   }
   catch (err){
     // A rule was broken: show the form again with FastAPI's message.
-    res.render("accounts_new", { error: err.message });
+    res.render("account/accounts_new", { error: err.message });
   }
 })
 
 // Update account: shows the status, salary and type forms.
 router.get("/update",(req,res) =>{
-  res.render("accounts_update",{error: null})
+  res.render("account/accounts_update",{error: null})
 })
 
 // Update account: receives any of the three forms and calls the matching endpoint.
@@ -113,7 +116,7 @@ router.post("/update", async (req, res) => {
   }
   catch(err){
     // A rule was broken: show the Update page again with FastAPI's message.
-    res.render("accounts_update",{error:err.message})
+    res.render("account/accounts_update",{error:err.message})
   }
 })
 
