@@ -100,5 +100,43 @@ router.post("/new",async(req,res)=>{
   }
 })
 
+// Update sub-category: shows the status, rename and move forms.
+router.get("/update",(req,res) =>{
+  res.render("sub_category/sub_categories_update",{error: null})
+})
+
+// Update sub-category: receives any of the four forms and calls the matching endpoint.
+router.post("/update", async (req, res) => {
+  // Which button was clicked: "activate", "deactivate", "move" or "rename".
+  const action = req.body.action
+
+  // Every form sends the sub-category id; form values arrive as text, so turn it into a number.
+  const subCategoryData = {
+    sub_category_id: Number(req.body.sub_category_id),
+  }
+
+  // Only the Rename form sends a new name.
+  if (req.body.new_sub_category_name) {
+    subCategoryData.new_sub_category_name = req.body.new_sub_category_name;
+  }
+  
+  // Only the move form sends to new category.
+  if(req.body.new_category_id){
+    subCategoryData.new_category_id = Number(req.body.new_category_id);
+  }
+
+  try {
+    // Call the endpoint for the clicked button; FastAPI checks the SUB rules.
+    const updated = await updateSubCategory(action,subCategoryData)
+
+    // Success: show the sub-category that was acted on (Post/Redirect/Get).
+    res.redirect(`/sub-categories/view?id=${updated.sub_category_id}`);
+  }
+  catch(err){
+    // A rule was broken: show the Update page again with FastAPI's message.
+    res.render("sub_category/sub_categories_update",{error:err.message})
+  }
+})
+
 // Share the router so server.js can plug it in.
 export default router
