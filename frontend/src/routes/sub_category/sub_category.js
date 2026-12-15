@@ -74,5 +74,31 @@ router.get('/view', async(req, res) => {
   res.render("sub_category/sub_categories_view",{subCategory: subCategory,error:error, categoryName:categoryName})
 })
 
+// Create sub-category: shows the empty form.
+router.get("/new",(req,res) => {
+  res.render("sub_category/sub_categories_new",{error:null})
+})
+
+// Create sub-category: receives the submitted form and asks the backend to create it.
+router.post("/new",async(req,res)=>{
+  // The form values in the shape the backend expects.
+  const subCategoryData = {
+    sub_category_name: req.body.sub_category_name,
+    // The id arrives as text, so it is turned into a number.
+    category_id: Number(req.body.category_id)
+  };
+  try {
+    // Ask the backend to create the sub-category; it checks the SUB rules.
+    const created = await createSubCategory(subCategoryData)
+
+    // Success: go to the new sub-category's View page (Post/Redirect/Get).
+    res.redirect(`/sub-categories/view?id=${created.sub_category_id}`);
+  }
+  catch (err){
+    // A rule was broken: show the form again with FastAPI's message.
+    res.render("sub_category/sub_categories_new", { error: err.message });
+  }
+})
+
 // Share the router so server.js can plug it in.
 export default router

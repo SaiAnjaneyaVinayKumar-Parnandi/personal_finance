@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Create Sub-Category </title>
+    </head>
+    <body>
+        <h1> Create Sub-Category </h1>
+        <% if (error) { %>
+            <p><%= error %></p>
+        <% } %>
+        <form method="post" action="/sub-categories/new">
+            <p>Sub Category Name: <input type="text" name="sub_category_name"> </p>
+            <p>Category ID: <input type = "number" name = "category_id"></p>
+            <button type="submit"> Create </button>
+        </form>
+        <ul>
+            <li> 
+                <a href="/sub-categories"> Sub-Categories </a>
+            </li>
+        </ul>
+    </body>
+</html>
