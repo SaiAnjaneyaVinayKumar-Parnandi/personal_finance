@@ -34,7 +34,7 @@ router.get('/',(req,res) => {
   res.render("sub_category/sub_categories")
 })
 
-// View all sub-categories: fetches every sub-category and renders views/sub_category/sub_categories_list.ejs.
+// View one sub-category: shows the id form, and the sub-category when an id is given.
 router.get('/list', async(req, res) => {
   // Get every sub-category from the backend.
   const sub_categories = await getAllSubCategories();
