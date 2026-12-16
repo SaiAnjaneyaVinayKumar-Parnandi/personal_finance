@@ -53,6 +53,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Real sub-category data: 106 sub-categories from the old system loaded in InitCap, numbered 1 to 106, keeping their category links (old ARREARS and BONUS not loaded).
 - Migration `f876fde54cfb`: triggers block DELETE and TRUNCATE on `finance.sub_category` (reusing the shared trigger function; SUB-TC-040 and SUB-TC-041 pass).
 - Reference SQL: `database/tables/03_sub_category.sql`, `database/triggers/03_sub_category.sql`, `database/grants/03_sub_category.sql`.
+- Payment mode rules (`documentation/rules/04_payment_mode_rules.md`, PM-R1 to PM-R6): seven fixed modes (UPI, Debit Card, Credit Card, Bank Transaction, Bank Transfer, Cash, Cheque); no create or rename; activate and deactivate only.
+- `PaymentModeType` enum and the `PaymentMode` model (native enum name, unique constraint).
+- Migration `643020e18946`: payment_mode table and `payment_mode_name_enum` (downgrade also drops the type).
+- Payment mode module (backend): schemas, exceptions, service (list, get, activate, deactivate) and router; every message starts with its rule id.
+- Payment mode tests: manual sheet (`Payment_Mode_Test_Cases.xlsx`, PM-TC-001 to PM-TC-022, all pass) and a Pytest suite (22 tests; the seven modes are loaded inside each rolled-back test, because payment modes cannot be created through the API).
+- Payment modes frontend (Node.js + Express + EJS): menu, view all, view one, and update (activate, deactivate). There is no create page.
+- Real payment mode data: the seven fixed modes loaded with SQL, numbered 1 to 7 (the five modes of the old system plus Debit Card and Credit Card).
+- Migration `f5bbbe3dd9e4`: triggers block DELETE and TRUNCATE on `finance.payment_mode` (reusing the shared trigger function; PM-TC-021 and PM-TC-022 pass).
+- Reference SQL: `database/tables/04_payment_mode.sql`, `database/triggers/04_payment_mode.sql`, `database/grants/04_payment_mode.sql`; `payment_mode_name_enum` added to `database/tables/00_enums.sql`.
 
 ### Changed
 - Test client dependency switched from `httpx` to `httpx2` (Starlette deprecated `httpx` for TestClient); unused `httpcore` removed.

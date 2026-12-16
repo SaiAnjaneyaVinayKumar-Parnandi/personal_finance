@@ -5,3 +5,5 @@
 -- ==========================================================
 
 CREATE TYPE finance.account_type_enum AS ENUM ('Savings', 'Physical Cash');
+
+CREATE TYPE finance.payment_mode_name_enum AS ENUM ('UPI', 'Debit Card', 'Credit Card', 'Bank Transaction', 'Bank Transfer', 'Cash', 'Cheque');

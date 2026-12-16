@@ -18,15 +18,16 @@ Notes:
     The expected messages are the exact texts raised by the payment mode
     service. If a message changes there, change it here and in the test sheet.
 
-    Not automated here:
-        PM-TC-021 and PM-TC-022 (DELETE and TRUNCATE blocked) are added after
-        the payment mode protection migration.
+    PM-TC-021 and PM-TC-022 run as pf_user, which has no DELETE or TRUNCATE
+    privilege, so the database answers "permission denied". The trigger
+    message that stops even the owner is checked by hand in the test sheet,
+    as pf_admin.
 """
 
 # Third-party imports
 import pytest
 from sqlalchemy import text
-from sqlalchemy.exc import DataError, IntegrityError
+from sqlalchemy.exc import DataError, IntegrityError, ProgrammingError
 
 # Local imports
 from app.enums.payment_mode.payment_mode_type import PaymentModeType
@@ -306,5 +307,35 @@ def test_pm_tc_020_reject_missing_name(db_session, payment_modes):
                 "INSERT INTO finance.payment_mode (payment_mode_name) " "VALUES (NULL)"
             )
         )
+
+    assert db_count(db_session) == 7
+
+
+# ---------------------------------------------------------------------------
+# Delete and truncate are blocked (PM-R6, COM-R2)
+# ---------------------------------------------------------------------------
+
+
+def test_pm_tc_021_delete_is_refused(db_session, payment_modes):
+    """PM-R6: pf_user has no DELETE privilege, so a delete is refused."""
+    with (
+        pytest.raises(ProgrammingError, match="permission denied"),
+        db_session.begin_nested(),
+    ):
+        db_session.execute(
+            text("DELETE FROM finance.payment_mode WHERE payment_mode_id = :id"),
+            {"id": payment_modes["UPI"]},
+        )
+
+    assert db_count(db_session) == 7
+
+
+def test_pm_tc_022_truncate_is_refused(db_session, payment_modes):
+    """PM-R6: pf_user has no TRUNCATE privilege, so a truncate is refused."""
+    with (
+        pytest.raises(ProgrammingError, match="permission denied"),
+        db_session.begin_nested(),
+    ):
+        db_session.execute(text("TRUNCATE finance.payment_mode"))
 
     assert db_count(db_session) == 7
