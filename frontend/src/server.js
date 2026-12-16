@@ -18,6 +18,7 @@ import ex from "express";
 import accountRouter from "./routes/account/account.js"
 import categoryRouter from "./routes/category/category.js"
 import subCategoryRouter from "./routes/sub_category/sub_category.js"
+import paymentModeRouter from "./routes/payment_mode/payment_mode.js"
 
 // Create the application; routes are attached to it below.
 const app = ex()
@@ -44,6 +45,9 @@ app.use("/categories",categoryRouter)
 
 // Sub-categories pages: every route in subCategoryRouter starts with /sub-categories.
 app.use("/sub-categories",subCategoryRouter)
+
+// Payment-Modes pages: every route in paymentModeRouter starts with /payment-modes.
+app.use("/payment-modes",paymentModeRouter)
 
 // Start the server and print the port, so the terminal shows where to open it.
 app.listen(port, () => {

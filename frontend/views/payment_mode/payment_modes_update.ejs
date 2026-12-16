@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Update Payment-Mode </title>
+    </head>
+    <body>
+        <h1> Update Payment-Mode </h1>
+        <% if (error) { %>
+            <p><%= error %></p>
+        <% } %>
+        <h2>Status</h2>
+        <form method="post" action="/payment-modes/update">
+            <p>Payment Mode ID: <input type="number" name="payment_mode_id"></p>
+            <button type="submit" name="action" value="activate">Activate</button>
+            <button type="submit" name="action" value="deactivate">Deactivate</button>
+        </form>
+        <ul>
+            <li>
+                <a href="/payment-modes"> Payment-Modes </a>
+            </li>
+        </ul>
+    </body>
+</html>

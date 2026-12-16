@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Payment-Modes </title>
+    </head>
+    <body>
+        <h1> Payment-Modes </h1>
+        <p> Total payment-modes: <%= payment_modes.length %></p>
+        <table border = "1">
+            <tr>
+                <th> Payment Mode ID </th>
+                <th> Payment Mode Name </th>
+                <th> Payment Mode Active </th>
+            </tr>
+            <% payment_modes.forEach(payment_mode => {%>
+                <tr>
+                    <td><%= payment_mode.payment_mode_id %></td>
+                    <td><%= payment_mode.payment_mode_name %></td>
+                    <td><%= payment_mode.is_active %></td>
+                </tr>
+            <% }) %>
+        </table>
+        <ul>
+            <li>
+                <a href="/payment-modes"> Payment-Modes </a>
+            </li>
+        </ul>
+    </body>
+</html>

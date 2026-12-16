@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - View Payment-Mode </title>
+    </head>
+    <body>
+        <h1> View Payment-Mode </h1>
+        <form method="get" action="/payment-modes/view">
+            Payment Mode ID: <input type="number" name="id" required>
+            <button type="submit">View</button>
+        </form>
+        <% if (error) {%>
+            <p><%= error %></p>
+        <% } %>
+        <% if (paymentMode) {%>
+            <table border="1">
+                <tr>
+                    <th> Payment Mode ID </th>
+                    <th> Payment Mode Name </th>
+                    <th> Payment Mode Active </th>
+                </tr>
+                <tr>
+                    <td><%= paymentMode.payment_mode_id %></td>
+                    <td><%= paymentMode.payment_mode_name %></td>
+                    <td><%= paymentMode.is_active %></td>
+                </tr>
+            </table>
+        <% } %>
+        <ul>
+            <li>
+                <a href="/payment-modes"> Payment-Modes </a>
+            </li>
+        </ul>
+    </body>
+</html>
