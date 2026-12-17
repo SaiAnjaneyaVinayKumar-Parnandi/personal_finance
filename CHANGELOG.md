@@ -62,9 +62,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Real payment mode data: the seven fixed modes loaded with SQL, numbered 1 to 7 (the five modes of the old system plus Debit Card and Credit Card).
 - Migration `f5bbbe3dd9e4`: triggers block DELETE and TRUNCATE on `finance.payment_mode` (reusing the shared trigger function; PM-TC-021 and PM-TC-022 pass).
 - Reference SQL: `database/tables/04_payment_mode.sql`, `database/triggers/04_payment_mode.sql`, `database/grants/04_payment_mode.sql`; `payment_mode_name_enum` added to `database/tables/00_enums.sql`.
+- Real sub-category added through the new create page: Dental (id 107) under Medical.
 
 ### Changed
 - Test client dependency switched from `httpx` to `httpx2` (Starlette deprecated `httpx` for TestClient); unused `httpcore` removed.
 - `SessionDep` moved from the Account router to `backend/app/database/session.py`, so every router shares it.
 - Alembic `env.py`: migrations use `public` as the default schema, so tables in `finance` are detected by name (autogenerate had reported existing tables as missing).
 - Known abbreviations in `clean_name` extended to DTH, SMS, IT, FD, MF, RD, OTT and ATM (whole words only); 8 new unit tests, and the common rules updated.
+- Sub-category create and update pages: the category is now picked by name from a drop-down of active categories (the form still sends the category id), instead of typing a Category ID.

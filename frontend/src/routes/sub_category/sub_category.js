@@ -75,8 +75,11 @@ router.get('/view', async(req, res) => {
 })
 
 // Create sub-category: shows the empty form.
-router.get("/new",(req,res) => {
-  res.render("sub_category/sub_categories_new",{error:null})
+router.get("/new",async(req,res) => {
+  // Get every category, then keep only the active ones for the drop-down (needed again if the form is shown after an error).
+  const categories = await getAllCategories()
+  const active_categories = categories.filter(c =>c.is_active === true)
+  res.render("sub_category/sub_categories_new",{error:null, active_categories: active_categories})
 })
 
 // Create sub-category: receives the submitted form and asks the backend to create it.
@@ -87,6 +90,8 @@ router.post("/new",async(req,res)=>{
     // The id arrives as text, so it is turned into a number.
     category_id: Number(req.body.category_id)
   };
+  const categories = await getAllCategories()
+  const active_categories = categories.filter(c =>c.is_active === true)
   try {
     // Ask the backend to create the sub-category; it checks the SUB rules.
     const created = await createSubCategory(subCategoryData)
@@ -96,13 +101,15 @@ router.post("/new",async(req,res)=>{
   }
   catch (err){
     // A rule was broken: show the form again with FastAPI's message.
-    res.render("sub_category/sub_categories_new", { error: err.message });
+    res.render("sub_category/sub_categories_new", { error: err.message, active_categories:active_categories});
   }
 })
 
 // Update sub-category: shows the status, rename and move forms.
-router.get("/update",(req,res) =>{
-  res.render("sub_category/sub_categories_update",{error: null})
+router.get("/update",async(req,res) =>{
+  const categories = await getAllCategories()
+  const active_categories = categories.filter(c =>c.is_active === true)
+  res.render("sub_category/sub_categories_update",{error: null,active_categories: active_categories})
 })
 
 // Update sub-category: receives any of the four forms and calls the matching endpoint.
@@ -114,6 +121,10 @@ router.post("/update", async (req, res) => {
   const subCategoryData = {
     sub_category_id: Number(req.body.sub_category_id),
   }
+
+  // Get every category, then keep only the active ones for the Move drop-down (needed again if the page is shown after an error).
+  const categories = await getAllCategories()
+  const active_categories = categories.filter(c =>c.is_active === true)
 
   // Only the Rename form sends a new name.
   if (req.body.new_sub_category_name) {
@@ -134,7 +145,7 @@ router.post("/update", async (req, res) => {
   }
   catch(err){
     // A rule was broken: show the Update page again with FastAPI's message.
-    res.render("sub_category/sub_categories_update",{error:err.message})
+    res.render("sub_category/sub_categories_update",{error:err.message, active_categories: active_categories})
   }
 })
 

@@ -10,7 +10,15 @@
         <% } %>
         <form method="post" action="/sub-categories/new">
             <p>Sub Category Name: <input type="text" name="sub_category_name"> </p>
-            <p>Category ID: <input type = "number" name = "category_id"></p>
+            <p> Category: 
+                <select name = "category_id">
+                    <% active_categories.forEach(c => { %>
+                        <option value = "<%= c.category_id %>">
+                            <%= c.category_name %>
+                        </option>
+                    <% }) %>
+                </select>
+            </p>
             <button type="submit"> Create </button>
         </form>
         <ul>

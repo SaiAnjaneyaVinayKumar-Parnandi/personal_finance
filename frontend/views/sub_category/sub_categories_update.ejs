@@ -23,7 +23,15 @@
         <h2>Move Sub-Category</h2>
         <form method="post" action="/sub-categories/update">
             <p>Sub Category ID: <input type="number" name="sub_category_id"></p>
-            <p>New Category ID: <input type="number" name="new_category_id"></p>
+            <p> Category: 
+                <select name = "new_category_id">
+                    <% active_categories.forEach(c => { %>
+                        <option value = "<%= c.category_id %>">
+                            <%= c.category_name %>
+                        </option>
+                    <% }) %>
+                </select>
+            </p>
             <button type="submit" name="action" value="move">Move</button>
         </form>
         <ul>
