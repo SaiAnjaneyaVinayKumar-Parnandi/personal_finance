@@ -9,7 +9,7 @@ fixtures and run instantly.
 import pytest
 
 # Local imports
-from app.helpers.names import ABBREVIATIONS, clean_name
+from app.helpers.names import ABBREVIATIONS, clean_merchant_text, clean_name
 
 
 @pytest.mark.parametrize(
@@ -63,3 +63,55 @@ def test_clean_name_is_idempotent():
 def test_abbreviations_are_stored_in_capitals():
     """Every entry in the list is upper case, or it could never match."""
     assert all(word == word.upper() for word in ABBREVIATIONS)
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        # Spaces: trimmed at both ends, inner runs collapsed to one.
+        ("  srinivas   &  sons  ", "Srinivas & Sons"),
+        # InitCap from any case.
+        ("SRINIVAS & SONS", "Srinivas & Sons"),
+        ("amazon", "Amazon"),
+        # A capital after "-" and "/" too; digits are kept.
+        ("d-mart", "D-Mart"),
+        ("D-MART", "D-Mart"),
+        ("7-eleven", "7-Eleven"),
+        ("food/groceries", "Food/Groceries"),
+        # MER-R1: a letter after an apostrophe stays in lower case.
+        ("domino's", "Domino's"),
+        ("DOMINO'S", "Domino's"),
+        ("nature's basket", "Nature's Basket"),
+        # A word with an apostrophe is never an abbreviation.
+        ("it's", "It's"),
+        ("IT'S A SHOP", "It's A Shop"),
+        # Known abbreviations stay in capitals, for whole words only.
+        ("sbi atm", "SBI ATM"),
+        ("hdfc bank atm", "HDFC Bank ATM"),
+        ("it refund", "IT Refund"),
+        ("emily", "Emily"),
+        # Punctuation allowed by MER-R2 and MER-R3 is kept.
+        ("sri sai medicals pvt. ltd.", "Sri Sai Medicals Pvt. Ltd."),
+        ("bandlaguda jagir (main road)", "Bandlaguda Jagir (Main Road)"),
+    ],
+)
+def test_clean_merchant_text(raw, expected):
+    """MER-R1: a merchant name or location is cleaned to one stored form."""
+    assert clean_merchant_text(raw) == expected
+
+
+def test_clean_merchant_text_blank_stays_blank():
+    """Blank input becomes empty; the service then stores a blank location as NULL
+    (MER-R3) or rejects a blank name (MER-R2)."""
+    assert clean_merchant_text("   ") == ""
+
+
+def test_clean_merchant_text_is_idempotent():
+    """Cleaning a cleaned value changes nothing, so re-saving is safe."""
+    once = clean_merchant_text("  dOMINO'S   sbi atm ")
+    assert clean_merchant_text(once) == once
+
+
+def test_clean_name_is_unchanged_for_apostrophes():
+    """The shared clean_name keeps its old behaviour; only merchants differ."""
+    assert clean_name("domino's") == "Domino'S"
