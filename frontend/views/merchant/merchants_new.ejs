@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Create Merchant </title>
+    </head>
+    <body>
+        <h1> Create Merchant </h1>
+        <% if (error) { %>
+            <p><%= error %></p>
+        <% } %>
+        <form method="post" action="/merchants/new">
+            <p> Merchant Name: <input type="text" name="merchant_name"></p>
+            <p> Location: <input type="text" name="location"></p>
+            <button type="submit"> Create </button>
+        </form>
+        <ul>
+            <li>
+                <a href="/merchants"> Merchants </a>
+            </li>
+        </ul>
+    </body>
+</html>

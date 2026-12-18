@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Update Merchant </title>
+    </head>
+    <body>
+        <h1> Update Merchant </h1>
+        <% if (error) { %>
+            <p><%= error %></p>
+        <% } %>
+        <h2>Status</h2>
+        <form method="post" action="/merchants/update">
+            <p> Merchant ID: <input type="number" name="merchant_id"> </p>
+            <button type="submit" name="action" value="activate">Activate</button>
+            <button type="submit" name="action" value="deactivate">Deactivate</button>
+        </form>
+        <h2>Rename Merchant</h2>
+        <form method="post" action="/merchants/update">
+            <p> Merchant ID: <input type="number" name="merchant_id"> </p>
+            <p>New Merchant Name: <input type="text" name="new_merchant_name"></p>
+            <button type="submit" name="action" value="rename">Rename</button>
+        </form>
+        <h2>Change Location</h2>
+        <form method="post" action="/merchants/update">
+            <p> Merchant ID: <input type="number" name="merchant_id"> </p>
+            <p>New Location: <input type="text" name="new_location"></p>
+            <button type="submit" name="action" value="location">Change Location</button>
+        </form>
+        <h2>Rename and Change Location</h2>
+        <form method="post" action="/merchants/update">
+            <p> Merchant ID: <input type="number" name="merchant_id"> </p>
+            <p>New Merchant Name: <input type="text" name="new_merchant_name"></p>
+            <p>New Location: <input type="text" name="new_location"></p>
+            <button type="submit" name="action" value="rename-location">Rename and Change Location</button>
+        </form>
+        <ul>
+            <li>
+                <a href="/merchants"> Merchants </a>
+            </li>
+        </ul>
+    </body>
+</html>

@@ -19,6 +19,7 @@ import accountRouter from "./routes/account/account.js"
 import categoryRouter from "./routes/category/category.js"
 import subCategoryRouter from "./routes/sub_category/sub_category.js"
 import paymentModeRouter from "./routes/payment_mode/payment_mode.js"
+import merchantRouter from "./routes/merchant/merchant.js"
 
 // Create the application; routes are attached to it below.
 const app = ex()
@@ -48,6 +49,9 @@ app.use("/sub-categories",subCategoryRouter)
 
 // Payment-Modes pages: every route in paymentModeRouter starts with /payment-modes.
 app.use("/payment-modes",paymentModeRouter)
+
+// Merchants pages: every route in merchantRouter starts with /payment-modes.
+app.use("/merchants",merchantRouter)
 
 // Start the server and print the port, so the terminal shows where to open it.
 app.listen(port, () => {

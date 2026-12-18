@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Merchant </title>
+    </head>
+    <body>
+        <h1> Merchant </h1>
+        <p> Total merchants: <%= merchants.length %></p>
+        <table border = "1">
+            <tr>
+                <th> Merchant ID </th>
+                <th> Merchant Name </th>
+                <th> Location </th>
+                <th> Merchant Active </th>
+            </tr>
+            <% merchants.forEach(merchant => {%>
+                <tr>
+                    <td> <%= merchant.merchant_id %></td>
+                    <td> <%= merchant.merchant_name %></td>
+                    <td> <%= merchant.location %></td>
+                    <td> <%= merchant.is_active %></td>
+                </tr>
+            <% }) %>
+        </table>
+        <ul>
+            <li>
+                <a href="/merchants"> Merchants </a>
+            </li>
+        </ul>
+    </body>
+</html>
