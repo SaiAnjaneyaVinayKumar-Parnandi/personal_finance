@@ -39,7 +39,7 @@ from app.enums.account.account_type import AccountType
 
 
 class Account(Base):
-    """Account table in the application schema."""
+    """Account table in the finance schema."""
 
     __tablename__ = "account"
     __table_args__ = (
