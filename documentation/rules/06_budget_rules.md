@@ -1,0 +1,24 @@
+# Budget rules (frozen)
+
+Table: finance.budget (budget_id, budget_month, budget_year, category_id, sub_category_id, planned_amount, remarks)
+
+| ID | Rule | Error |
+|----|------|-------|
+| BUD-R1 | A budget line plans an amount for one category in one budget month. It has a budget month (1 to 12), a budget year, a category, a planned amount and optional remarks. The sub_category_id column exists for later, but version 1 builds category-level budgets only: sub_category_id is always empty (NULL), and no endpoint or page accepts a sub-category. | - |
+| BUD-R2 | The amount planned for a category is the cap for that whole category, including everything under it (its sub-categories). Medical planned at 5,000 means all medical spending, whatever the sub-category, is measured against 5,000. | - |
+| BUD-R3 | The budget month and year name the month the money is spent in, which is the month after the salary that pays for it. The salary credited around 28 November 2026 funds the budget month December 2026; the December salary funds January 2027 (December rolls the year). | - |
+| BUD-R4 | The budget month, budget year, category and sub-category are unique together. A missing sub-category (NULL) counts as a value, so a category can have only one line per budget month. Enforced by the database (unique constraint, NULLs treated as equal) and checked by the service for a clear message. | Conflict (409) |
+| BUD-R5 | The planned amount is always greater than 0 and has at most 2 decimal places (NUMERIC(12,2), so at most 9999999999.99). Zero and negative amounts are refused: a category that is not planned simply has no line. | Validation (422) |
+| BUD-R6 | A budget line belongs to an existing category, and a new line can only be made for an ACTIVE category. A category deactivated later keeps its old budget lines as history. | Not found (404), Conflict (409) |
+| BUD-R7 | A budget line is insert-only. It can be created and viewed, but never updated or deleted: there is no update endpoint or page. Enforced by the database: pf_user has SELECT and INSERT only (no UPDATE, DELETE or TRUNCATE), and statement-level triggers block UPDATE, DELETE and TRUNCATE for every role, including the owner (COM-R2). A wrong line is not money lost: the planned amount stays unspent, and the report shows it as a variance. | Database error |
+| BUD-R8 | Spending more or less than the plan is allowed and never blocked. The variance (planned minus actual) is calculated later in reports and is not stored in this table. Medical planned 5,000 and spent 6,000 gives -1,000; Food planned 2,000 and spent 100 gives +1,900. A month that was not planned has no lines, so all its spending shows as negative variance. | - |
+| BUD-R9 | The remarks are optional text. They are trimmed and repeated spaces become one space, but the capitals are kept as typed (no InitCap), and any characters are allowed (free text). A blank remark is stored as NULL. When given, they have at most 200 characters after cleaning. | Validation (422) |
+| BUD-R10 | A budget line can only be created for the next calendar month after the month it is created in. Created in December 2026, the budget month must be January 2027 (the year rolls over after December). The current month, past months and months further ahead are refused. The app cannot check that the salary has arrived, so planning on or after salary day is the user's own habit, not enforced. | Validation (422) |
+| BUD-R11 | The only way to read budget lines is to view them by budget month and budget year together (the budget month of BUD-R3, not the month in which the line was created): a line created in December 2026 for January 2027 is found by month 1, year 2027. The month must be 1 to 12. A month with no lines returns an empty list, not an error. The lines are ordered by category name. There is no view-one and no view-all. | Validation (422) |
+
+Notes:
+- Meaning: a budget is a plan, not a movement of money. Planning 7,000 for Utilities by mistake and spending nothing leaves the 7,000 with the salary; it only shows as a variance of +7,000.
+- Insert-only extends COM-R2: the other PFMS tables allow UPDATE for their status or name, but a budget line is never changed, so the planned value stays a fixed target to compare the actuals with.
+- Because lines are never changed, a wrong line cannot be corrected. Consider a review step on the create page (month, year, category, amount) before saving. This is a page design choice, not a rule.
+- BUD-R3 matches the salary cycle: salary is credited around the 28th (the working day before if the 28th is not a working day) and pays for the next month.
+- The view-by-month page shows the category name next to each amount (the Node page looks the names up from the category list); the stored line keeps only the category id.

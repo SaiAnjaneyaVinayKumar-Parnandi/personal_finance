@@ -15,6 +15,7 @@ from app.database.base import Base
 
 # Every model must be imported here, so autogenerate can see its table.
 from app.models.account.account import Account  # noqa: F401
+from app.models.budget.budget import Budget  # noqa: F401
 from app.models.category.category import Category  # noqa: F401
 from app.models.merchant.merchant import Merchant  # noqa: F401
 from app.models.payment_mode.payment_mode import PaymentMode  # noqa: F401
