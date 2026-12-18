@@ -37,6 +37,9 @@ ABBREVIATIONS = {
     "RD",
     "OTT",
     "ATM",
+    "HP",
+    "TGSPDCL",
+    "HMWSSB",
 }
 
 
