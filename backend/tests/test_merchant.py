@@ -21,9 +21,17 @@ Notes:
                     covered by MER-TC-027 and used inside MER-TC-035, 043 and 057.
         MER-TC-065  Manual clean-up row (reactivate merchant 5). Every test here
                     is rolled back, so there is nothing to clean up.
-        MER-TC-066 and MER-TC-067 (DELETE and TRUNCATE blocked) are added after
-        the merchant protection migration.
+
+    MER-TC-066 and MER-TC-067 run as pf_user, which has no DELETE or TRUNCATE
+    privilege, so the database answers "permission denied". The trigger
+    message that stops even the owner is checked by hand in the test sheet,
+    as pf_admin.
 """
+
+# Third-party imports
+import pytest
+from sqlalchemy import text
+from sqlalchemy.exc import ProgrammingError
 
 # Local imports
 from app.models.merchant.merchant import Merchant
@@ -841,3 +849,37 @@ def test_mer_tc_064_reject_request_without_new_location(client):
 
     assert response.status_code == 422
     assert response.json()["detail"][0]["loc"] == ["body", "new_location"]
+
+
+# ---------------------------------------------------------------------------
+# Delete and truncate are blocked (MER-R9, COM-R2)
+# ---------------------------------------------------------------------------
+
+
+def test_mer_tc_066_delete_is_refused(client, db_session):
+    """MER-R9: pf_user has no DELETE privilege, so a delete is refused."""
+    merchant_id = create(client, "nature's basket", "miyapur")["merchant_id"]
+
+    with (
+        pytest.raises(ProgrammingError, match="permission denied"),
+        db_session.begin_nested(),
+    ):
+        db_session.execute(
+            text("DELETE FROM finance.merchant WHERE merchant_id = :id"),
+            {"id": merchant_id},
+        )
+
+    assert db_count(db_session) == 1
+
+
+def test_mer_tc_067_truncate_is_refused(client, db_session):
+    """MER-R9: pf_user has no TRUNCATE privilege, so a truncate is refused."""
+    create(client, "nature's basket", "miyapur")
+
+    with (
+        pytest.raises(ProgrammingError, match="permission denied"),
+        db_session.begin_nested(),
+    ):
+        db_session.execute(text("TRUNCATE finance.merchant"))
+
+    assert db_count(db_session) == 1

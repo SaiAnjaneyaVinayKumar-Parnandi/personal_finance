@@ -63,6 +63,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Migration `f5bbbe3dd9e4`: triggers block DELETE and TRUNCATE on `finance.payment_mode` (reusing the shared trigger function; PM-TC-021 and PM-TC-022 pass).
 - Reference SQL: `database/tables/04_payment_mode.sql`, `database/triggers/04_payment_mode.sql`, `database/grants/04_payment_mode.sql`; `payment_mode_name_enum` added to `database/tables/00_enums.sql`.
 - Real sub-category added through the new create page: Dental (id 107) under Medical.
+- Merchant rules (`documentation/rules/05_merchant_rules.md`, MER-R1 to MER-R10): name required, location optional (blank becomes NULL), name and location unique together (NULL counts as a value), activate, deactivate, rename, change location, change both, and no delete or truncate.
+- Merchant text cleaner `clean_merchant_text` in `backend/app/helpers/names.py`: a letter after an apostrophe stays in lower case (`Domino's`), and a word with an apostrophe is never an abbreviation; unit tests added.
+- Migration `a6b2be1b4aae`: merchant table with a unique constraint on name and location that treats NULLs as equal.
+- Merchant module (backend): model, schemas, exceptions, service and router (list, view, create, activate, deactivate, rename, change location, change both); every message starts with its rule id.
+- Merchant tests: manual sheet (`Merchant_Test_Cases.xlsx`, MER-TC-001 to MER-TC-067, all pass) and a Pytest suite (65 tests; MER-TC-066 and MER-TC-067 run as `pf_user`, and the trigger message for the owner is checked by hand).
+- Merchants frontend (Node.js + Express + EJS): menu, view all, view one, create, and update (activate, deactivate, rename, change location, change both; a blank location clears it).
+- Real merchant data: the 22 merchants from the old system loaded with SQL in cleaned form, numbered 1 to 22 (the manual-test rows were removed first).
+- Migration `5ceccb4d2fa2`: triggers block DELETE and TRUNCATE on `finance.merchant` (reusing the shared trigger function; MER-TC-066 and MER-TC-067 pass).
+- Reference SQL: `database/tables/05_merchant.sql`, `database/triggers/05_merchant.sql`, `database/grants/05_merchant.sql`.
 
 ### Changed
 - Test client dependency switched from `httpx` to `httpx2` (Starlette deprecated `httpx` for TestClient); unused `httpcore` removed.
@@ -70,3 +79,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Alembic `env.py`: migrations use `public` as the default schema, so tables in `finance` are detected by name (autogenerate had reported existing tables as missing).
 - Known abbreviations in `clean_name` extended to DTH, SMS, IT, FD, MF, RD, OTT and ATM (whole words only); 8 new unit tests, and the common rules updated.
 - Sub-category create and update pages: the category is now picked by name from a drop-down of active categories (the form still sends the category id), instead of typing a Category ID.
+- Known abbreviations in `clean_name` extended with HP, TGSPDCL and HMWSSB (used by merchant names such as HP Petrol Pump, TGSPDCL (Electricity) and HMWSSB (Water)); 3 new unit tests, and the common rules updated.
+- Project reference sheet: Merchant marked V1 - Done with the `location` column added, Budget marked V1 - In progress, and Merchant added to the module lists.

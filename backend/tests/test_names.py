@@ -88,6 +88,9 @@ def test_abbreviations_are_stored_in_capitals():
         # Known abbreviations stay in capitals, for whole words only.
         ("sbi atm", "SBI ATM"),
         ("hdfc bank atm", "HDFC Bank ATM"),
+        ("hp petrol pump", "HP Petrol Pump"),
+        ("tgspdcl (electricity)", "TGSPDCL (Electricity)"),
+        ("hmwssb (water)", "HMWSSB (Water)"),
         ("it refund", "IT Refund"),
         ("emily", "Emily"),
         # Punctuation allowed by MER-R2 and MER-R3 is kept.
