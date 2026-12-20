@@ -26,6 +26,7 @@ from app.core.config import get_settings
 
 # The routers of each module, registered on the application below.
 from app.routers.account.account import router as account_router
+from app.routers.budget.budget import router as budget_router
 from app.routers.category.category import router as category_router
 from app.routers.merchant.merchant import router as merchant_router
 from app.routers.payment_mode.payment_mode import router as payment_mode_router
@@ -42,10 +43,12 @@ app = FastAPI(
 
 # Register each module's endpoints on the application.
 app.include_router(account_router)
+app.include_router(budget_router)
 app.include_router(category_router)
-app.include_router(sub_category_router)
-app.include_router(payment_mode_router)
 app.include_router(merchant_router)
+app.include_router(payment_mode_router)
+app.include_router(sub_category_router)
+
 
 # Allow browser-based clients to call the backend.
 app.add_middleware(
