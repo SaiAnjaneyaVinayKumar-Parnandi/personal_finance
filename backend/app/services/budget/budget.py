@@ -165,6 +165,13 @@ def create_budget(session: Session, budget_details: BudgetCreate) -> Budget:
             f"BUD-R4: Budget for category ID {budget_details.category_id} already exists for {budget_details.budget_month}/{budget_details.budget_year}"
         )
 
+    # The planned amount can be at most 9999999999.99, the most the column
+    # holds (rule BUD-R5).
+    if budget_details.planned_amount > Decimal("9999999999.99"):
+        raise BudgetValidationException(
+            "BUD-R5: Planned amount can be at most 9999999999.99"
+        )
+
     # Build the new budget line from the checked values. The remarks are the
     # cleaned ones, and the sub-category stays empty in version 1 (rule BUD-R1).
     new_budget = Budget(
@@ -207,7 +214,7 @@ def get_budget_by_month(
 
     # The budget month must be from 1 to 12 (rule BUD-R11).
     if budget_month < 1 or budget_month > 12:
-        raise BudgetValidationException("BUD-R11: Budget month must be from 1 to 12.")
+        raise BudgetValidationException("BUD-R11: Budget month must be from 1 to 12")
 
     # Read the lines of this budget month and year, ordered by category name
     # (rule BUD-R11).
