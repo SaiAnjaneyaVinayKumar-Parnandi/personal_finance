@@ -21,9 +21,10 @@ Notes:
     The expected messages are the exact texts raised by the budget service.
     If a message changes there, change it here and in the test sheet.
 
-    Not automated here:
-        BUD-TC-043 to BUD-TC-045 (UPDATE, DELETE and TRUNCATE blocked) are
-        added after the budget protection migration.
+    BUD-TC-043 to BUD-TC-045 run as pf_user, which has no UPDATE, DELETE or
+    TRUNCATE privilege on the budget table, so the database answers
+    "permission denied". The trigger messages that stop even the owner are
+    checked by hand in the test sheet, as pf_admin.
 """
 
 # Standard library imports
@@ -32,7 +33,8 @@ from decimal import Decimal
 
 # Third-party imports
 import pytest
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError, ProgrammingError
 
 # Local imports
 from app.models.budget.budget import Budget
@@ -654,3 +656,59 @@ def test_bud_tc_042_database_refuses_category_that_does_not_exist(db_session):
     )
 
     assert "fk_budget_category_id_category" in error
+
+
+# ---------------------------------------------------------------------------
+# Update, delete and truncate are blocked (BUD-R7, COM-R2)
+# ---------------------------------------------------------------------------
+
+
+def test_bud_tc_043_update_is_refused(client, db_session):
+    """BUD-R7: pf_user has no UPDATE privilege, so an update is refused."""
+    category_id = make_category(client)
+    budget_id = create(client, category_id, amount=1000)["budget_id"]
+
+    with (
+        pytest.raises(ProgrammingError, match="permission denied"),
+        db_session.begin_nested(),
+    ):
+        db_session.execute(
+            text(
+                "UPDATE finance.budget SET planned_amount = 2000 "
+                "WHERE budget_id = :id"
+            ),
+            {"id": budget_id},
+        )
+
+    assert db_row(db_session, budget_id).planned_amount == Decimal("1000.00")
+
+
+def test_bud_tc_044_delete_is_refused(client, db_session):
+    """BUD-R7: pf_user has no DELETE privilege, so a delete is refused."""
+    category_id = make_category(client)
+    budget_id = create(client, category_id)["budget_id"]
+
+    with (
+        pytest.raises(ProgrammingError, match="permission denied"),
+        db_session.begin_nested(),
+    ):
+        db_session.execute(
+            text("DELETE FROM finance.budget WHERE budget_id = :id"),
+            {"id": budget_id},
+        )
+
+    assert db_count(db_session) == 1
+
+
+def test_bud_tc_045_truncate_is_refused(client, db_session):
+    """BUD-R7: pf_user has no TRUNCATE privilege, so a truncate is refused."""
+    category_id = make_category(client)
+    create(client, category_id)
+
+    with (
+        pytest.raises(ProgrammingError, match="permission denied"),
+        db_session.begin_nested(),
+    ):
+        db_session.execute(text("TRUNCATE finance.budget"))
+
+    assert db_count(db_session) == 1

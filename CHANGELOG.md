@@ -72,6 +72,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Real merchant data: the 22 merchants from the old system loaded with SQL in cleaned form, numbered 1 to 22 (the manual-test rows were removed first).
 - Migration `5ceccb4d2fa2`: triggers block DELETE and TRUNCATE on `finance.merchant` (reusing the shared trigger function; MER-TC-066 and MER-TC-067 pass).
 - Reference SQL: `database/tables/05_merchant.sql`, `database/triggers/05_merchant.sql`, `database/grants/05_merchant.sql`.
+- Budget rules (`documentation/rules/06_budget_rules.md`, BUD-R1 to BUD-R11): one planned amount per category per month, a line can only be created for the next calendar month, remarks cleaned, the month must be 1 to 12, and a budget line is never updated, deleted or truncated (insert only).
+- Migration `ec143976910c`: budget table with a unique line per month, year, category and sub-category (NULL counts as a value), and checks for month 1 to 12 and an amount above 0.
+- Budget module (backend): model, schemas, exceptions, service (create a line, view a month) and router; every message starts with its rule id. Create checks the next month, the amount (above 0, at most 2 decimals, at most 9999999999.99), the remarks length and an active category, and refuses a duplicate line.
+- Budget tests: manual sheet (`Budget_Test_Cases.xlsx`, BUD-TC-001 to BUD-TC-045, all pass; two defects found and fixed: an amount above the column size gave a 500 error, and one message ended with a full stop) and a Pytest suite (47 tests; BUD-TC-043 to BUD-TC-045 run as `pf_user`, and the trigger messages for the owner are checked by hand).
+- Budgets frontend (Node.js + Express + EJS): menu, create (category picked by name from a drop-down of active categories) and view by month (category names, total and an empty-month message). The home page now has a Financial Planning Data section.
+- Budget starts empty: no old data is loaded, and the test lines were truncated before the protection migration.
+- Migration `dd612a52d902`: triggers block UPDATE, DELETE and TRUNCATE on `finance.budget` for every role, including the owner; UPDATE is revoked from `pf_user`; new trigger function `finance.block_update()` (BUD-TC-043 to BUD-TC-045 pass).
+- Reference SQL: `database/tables/06_budget.sql`, `database/triggers/06_budget.sql`, `database/grants/06_budget.sql`.
 
 ### Changed
 - Test client dependency switched from `httpx` to `httpx2` (Starlette deprecated `httpx` for TestClient); unused `httpcore` removed.
@@ -81,3 +89,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Sub-category create and update pages: the category is now picked by name from a drop-down of active categories (the form still sends the category id), instead of typing a Category ID.
 - Known abbreviations in `clean_name` extended with HP, TGSPDCL and HMWSSB (used by merchant names such as HP Petrol Pump, TGSPDCL (Electricity) and HMWSSB (Water)); 3 new unit tests, and the common rules updated.
 - Project reference sheet: Merchant marked V1 - Done with the `location` column added, Budget marked V1 - In progress, and Merchant added to the module lists.
+- Project reference sheet: Budget marked V1 - Done and Insurance marked V1 - In progress; Budget added to the module lists.
