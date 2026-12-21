@@ -40,6 +40,8 @@ ABBREVIATIONS = {
     "HP",
     "TGSPDCL",
     "HMWSSB",
+    "PLIC",
+    "AIA",
 }
 
 

@@ -41,6 +41,10 @@ from app.helpers.names import ABBREVIATIONS, clean_merchant_text, clean_name
         ("ATM WITHDRAWAL", "ATM Withdrawal"),
         ("SMS CHARGES", "SMS Charges"),
         ("AUTO/CAB", "Auto/Cab"),
+        # Insurer abbreviations (INS-R2).
+        ("plic", "PLIC"),
+        ("tata aia", "Tata AIA"),
+        ("SBI LIFE", "SBI Life"),
         ("tea/coffee", "Tea/Coffee"),
     ],
 )
