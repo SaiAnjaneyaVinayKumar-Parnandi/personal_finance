@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Create Budget Line </title>
+    </head>
+    <body>
+        <h1> Create Budget Line </h1>
+        <% if (error) { %>
+            <p><%= error %></p>
+        <% } %>
+        <form method="post" action="/budgets/new">
+            <p> Budget Month: <input type="number" name="budget_month"></p>
+            <p> Budget Year: <input type="number" name="budget_year"></p>
+            <p> Category: 
+                <select name = "category_id">
+                    <% active_categories.forEach(c => { %>
+                        <option value = "<%= c.category_id %>">
+                            <%= c.category_name %>
+                        </option>
+                    <% }) %>
+                </select>
+            </p>
+            <p> Planned Amount: <input type="number" step="0.01" name="planned_amount"></p>
+            <p> Remarks: <input type="text" name="remarks"></p>
+            <button type="submit"> Create </button>
+        </form>
+        <ul>
+            <li>
+                <a href="/budgets"> Budgets </a>
+            </li>
+        </ul>
+    </body>
+</html>

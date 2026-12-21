@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> PFMS - Budget by Month </title>
+    </head>
+    <body>
+        <h1> Budget by Month </h1>
+        <form method="get" action="/budgets/list">
+            Budget Month: <input type="number" name="budget_month" required>
+            Budget Year: <input type="number" name="budget_year" required>
+            <button type="submit"> View </button>
+        </form>
+        <% if (error) {%>
+            <p><%= error %></p>
+        <% } %>
+        <% if(budgets) {%>
+            <p> Total budget lines: <%= budgets.length %></p>
+            <% if (budgets.length === 0){ %>
+                <p>No budget lines for this month</p>
+            <% } else {%>
+                <table border="1">
+                    <tr>
+                        <th>Budget ID</th>
+                        <th>Category Name</th>
+                        <th>Planned Amount</th>
+                        <th>Remarks</th>
+                    </tr>
+                    <% budgets.forEach(budget => {%>
+                        <tr>
+                            <td><%= budget.budget_id %></td>
+                            <td><%= category_names.get(budget.category_id) %></td>
+                            <td><%=budget.planned_amount %></td>
+                            <td><%= budget.remarks %></td>
+                        </tr>
+                    <% }) %>
+                </table>
+            <% } %>
+        <% } %>
+        <ul>
+            <li>
+                <a href="/budgets"> Budgets </a>
+            </li>
+        </ul>
+    </body>
+</html>
