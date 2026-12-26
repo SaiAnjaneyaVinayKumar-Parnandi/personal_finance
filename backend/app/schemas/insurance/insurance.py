@@ -12,7 +12,7 @@ Purpose:
 
 Notes:
     The schemas only check the shape of the data, such as the field names and
-    types. The business rules (INS-R1 to INS-R20) are enforced in the service
+    types. The business rules (INS-R1 to INS-R21) are enforced in the service
     layer, including cleaning the name (INS-R2), so every error carries its
     rule id.
 """

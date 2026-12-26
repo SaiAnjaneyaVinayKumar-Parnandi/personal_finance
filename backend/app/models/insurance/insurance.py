@@ -3,19 +3,15 @@ Personal Finance Management System (PFMS)
 Insurance model
 
 Purpose:
-    Defines the insurance table in the finance schema: the columns, their
-    types, and the database-level guarantees: a required policy name, a fixed
-    insurance type and premium frequency (enums), a unique policy number, a
-    premium amount greater than 0 with at most 2 decimal places, a required
-    start date and last payment date, optional premium end date, maturity
-    date and next due date, dates that stay in order (last payment not before
-    the start date, next due date after the last payment, premium end date not
-    before the next due date, maturity date not before the premium end date),
-    an optional grace period from 0 to 90 days, an auto debit flag,
-    system-written remarks of at most 200 characters, and an active flag.
+    Holds the business rules for insurance policies: adding a policy,
+    recording a premium payment, changing the premium amount, grace period or
+    auto debit, deactivating and reactivating a policy, viewing one policy by
+    its id, and listing policies. Each function checks the rules, talks to
+    the database and raises an insurance exception with its rule id when a
+    rule is broken.
 
 Notes:
-    The business rules (INS-R1 to INS-R20) are enforced in the service layer.
+    The business rules (INS-R1 to INS-R21) are enforced in the service layer.
     The database repeats the ones it can guarantee on its own, as a safety net.
     A policy keeps only its current status: the history of each payment comes
     later from the Transactions module (rule INS-R1). The remarks are written
